@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larp Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="dark"] {
+    --bg: #07070a;
+    --ink: #ecebe6;
+    --muted: #8b8a94;
+    --accent: #7c5cff;
+    --on-accent: #ffffff;
+    --line: rgba(255,255,255,.12);
+    --nav: rgba(7,7,10,.7);
+    --glow: rgba(124,92,255,.22);
+    --btn-glow: rgba(124,92,255,.5);
+    --title-1: #ffffff;
+    --title-2: #55546a;
+  }
+  [data-theme="light"] {
+    --bg: #f5faff;
+    --ink: #0b1b33;
+    --muted: #5b6b82;
+    --accent: #2f80ed;
+    --on-accent: #ffffff;
+    --line: rgba(11,27,51,.15);
+    --nav: rgba(245,250,255,.75);
+    --glow: rgba(90,167,255,.35);
+    --btn-glow: rgba(47,128,237,.35);
+    --title-1: #0b2a5b;
+    --title-2: #5aa7ff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, sans-serif;
+    text-align: center;
+    transition: background .3s, color .3s;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 3rem;
+    font-size: .9rem; color: var(--muted);
+    background: var(--nav);
+    backdrop-filter: blur(10px);
+  }
+  nav a { color: inherit; text-decoration: none; margin-left: 2rem; transition: color .2s; }
+  nav a:first-child { margin-left: 0; }
+  nav a:hover, nav a:focus-visible { color: var(--ink); outline: none; }
+  .nav-right { display: flex; align-items: center; }
+  #theme-toggle {
+    margin-left: 2rem;
+    padding: .45rem 1.1rem;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+    transition: background .25s, border-color .25s, color .25s;
+  }
+  #theme-toggle:hover, #theme-toggle:focus-visible {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+    outline: none;
+  }
+  section {
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    padding: 6rem 2rem;
+  }
+  #top {
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, var(--glow), transparent 70%);
+  }
+  h1 {
+    font-family: "Cinzel", serif;
+    font-weight: 700;
+    font-size: clamp(3.5rem, 12vw, 9rem);
+    letter-spacing: .08em;
+    line-height: 1;
+    background: linear-gradient(180deg, var(--title-1) 30%, var(--title-2));
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  h2 {
+    font-family: "Cinzel", serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    letter-spacing: .06em;
+  }
+  p {
+    max-width: 46ch;
+    margin: 1.5rem auto 2.5rem;
+    color: var(--muted);
+    font-weight: 300;
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+  section + section { border-top: 1px solid var(--line); }
+  .signs {
+    max-width: 52ch;
+    margin: 0 auto 3rem;
+    padding-left: 1.4rem;
+    text-align: left;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .signs li { margin-bottom: 1rem; padding-left: .4rem; }
+  .signs li::marker { color: var(--accent); }
+  .btn {
+    display: inline-block;
+    padding: .9rem 2.4rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background .25s, border-color .25s, box-shadow .25s, color .25s;
+  }
+  .btn:hover, .btn:focus-visible {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 0 40px var(--btn-glow);
+    outline: none;
+  }
+  @media (max-width: 600px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav a, #theme-toggle { margin-left: 1rem; }
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="#top">Larp</a>
+    <div class="nav-right">
+      <a href="#about">About</a>
+      <a href="#signs">Signs</a>
+      <a href="#join">Join</a>
+      <button id="theme-toggle" type="button" aria-label="Switch to light mode">Light</button>
+    </div>
+  </nav>
+
+  <section id="top">
+    <h1>LARP</h1>
+    <p>Fake it till you clout it. Act like you know everything, post like you've been there, and hope nobody asks follow-up questions. 😎</p>
+    <a class="btn" href="#join">Start larping</a>
+  </section>
+
+  <section id="about">
+    <h2>What's larping?</h2>
+    <p>Larping is when you pretend to know about something, or be really into it, just for the clout, even though you actually know nothing about it. We see you. 👀</p>
+    <a class="btn" href="#signs">Check if you're a larper</a>
+  </section>
+
+  <section id="signs">
+    <h2>Signs you're larping</h2>
+    <p>Be honest, no judgment. Okay, a little judgment.</p>
+    <ul class="signs">
+      <li>You wear a band tee all the time but can't name one song. 🎸</li>
+      <li>You say "yeah, I've read it" about a book you only saw on TikTok. 📚</li>
+      <li>You post gym mirror selfies but your workout is mostly the selfie. 💪</li>
+      <li>You talk about stocks like a pro after watching one YouTube short. 📈</li>
+      <li>You call a movie "mid" without ever watching it. 🎬</li>
+    </ul>
+    <a class="btn" href="#join">I'm guilty</a>
+  </section>
+
+  <section id="join">
+    <h2>Join the club</h2>
+    <p>No experience needed. Honestly, no experience is kind of the whole point. Drop us a message and we'll pretend we know what we're doing too.</p>
+    <a class="btn" href="mailto:hello@example.com">Email us</a>
+  </section>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.getElementById("theme-toggle");
+
+  function setTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    const next = theme === "dark" ? "light" : "dark";
+    toggle.textContent = next === "light" ? "Light" : "Dark";
+    toggle.setAttribute("aria-label", "Switch to " + next + " mode");
+    try { localStorage.setItem("theme", theme); } catch (e) {}
+  }
+
+  let saved = "dark";
+  try { saved = localStorage.getItem("theme") || "dark"; } catch (e) {}
+  setTheme(saved);
+
+  toggle.addEventListener("click", () => {
+    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+</script>
+</body>
+</html>
